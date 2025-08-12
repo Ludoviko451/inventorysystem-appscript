@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <base target="_top">
+    <style>
+      .spinner {
+        border: 6px solid #f3f3f3;
+        border-top: 6px solid #3498db;
+        border-radius: 50%;
+        width: 40px;
+        height: 40px;
+        animation: spin 1s linear infinite;
+        margin: auto;
+        margin-top: 20px;
+      }
+      @keyframes spin {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+      }
+      .text {
+        text-align: center;
+        font-family: Arial, sans-serif;
+        margin-top: 10px;
+      }
+    </style>
+    <script>
+      function closeWindow() {
+        google.script.host.close();
+      }
+      setTimeout(closeWindow, 2000);
+    </script>
+  </head>
+  <body>
+    <div class="spinner"></div>
+    <div class="text">Cargando datos...</div>
+  </body>
+</html>

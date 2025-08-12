@@ -1,0 +1,157 @@
+<!-- archivo llamado "formulario.html" -->
+<!DOCTYPE html>
+<html>
+<head>
+  <base target="_top">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f6f8;
+      padding: 20px;
+      margin: 0;
+    }
+
+    h2 {
+      text-align: center;
+      color: #333;
+    }
+
+    form {
+      background: white;
+      max-width: 400px;
+      margin: auto;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    label {
+      display: block;
+      margin-top: 12px;
+      font-weight: bold;
+      color: #555;
+    }
+
+    input[type="text"],
+    input[type="number"] {
+      width: 100%;
+      padding: 10px;
+      margin-top: 6px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 14px;
+      box-sizing: border-box;
+    }
+
+    input[type="button"] {
+      width: 100%;
+      margin-top: 20px;
+      padding: 12px;
+      background-color: #4CAF50;
+      border: none;
+      color: white;
+      font-size: 16px;
+      font-weight: bold;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+
+    input[type="button"]:hover {
+      background-color: #45a049;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Registrar Producto</h2>
+
+  <form id="myForm">
+    <label for="name">Nombre</label>
+    <input type="text" name="name" id="name" required>
+
+    <label for="size">Talla</label>
+    <input type="text" name="size" id="size">
+
+    <label for="description">Descripción</label>
+    <input type="text" name="description" id="description">
+
+    <label for="price">Precio</label>
+    <input type="number" name="price" id="price" required>
+
+    <label for="stock">Cantidad</label>
+    <input type="number" name="stock" id="stock" required>
+
+    <input type="button" value="Enviar" onclick="submitForm()">
+  </form>
+
+
+<script>
+
+  function validateForm(form) {
+  const validations = [
+    { field: 'name', value: form.name.value.trim(), message: 'Ingrese nombre por favor' },
+    { field: 'size', value: form.size.value.trim(), message: 'Ingrese la talla por favor' },
+    { field: 'description', value: form.description.value.trim(), message: 'Ingrese la descripción por favor' },
+  ];
+
+  for (const v of validations) {
+    if (!v.value) {
+      alert(v.message);
+      form[v.field].focus();
+      return false;
+    }
+  }
+
+  const price = parseFloat(form.price.value);
+  if (price < 0) {
+    alert("El precio no puede ser negativo.");
+    form.price.focus();
+    return false;
+  }
+
+  const stock = parseInt(form.stock.value);
+  if (stock < 0) {
+    alert("La cantidad no puede ser negativa.");
+    form.stock.focus();
+    return false;
+  }
+
+  return true;
+}
+
+function submitForm() {
+  const form = document.getElementById("myForm");
+
+  if (!validateForm(form)) {
+    return; // Si hay error, no continuar y NO ejecutar lo que sigue
+  }
+
+  // Solo si pasa la validación, esto se ejecuta:
+  const price = parseFloat(form.price.value);
+  const stock = parseInt(form.stock.value);
+
+  const data = {
+    name: form.name.value,
+    size: form.size.value,
+    description: form.description.value,
+    price: price,
+    stock: stock
+  };
+
+  google.script.run
+    .withSuccessHandler(function(response) {
+      google.script.host.close();
+      alert("✅ Datos guardados: " + response);
+    })
+    .withFailureHandler(function(error) {
+      alert(error.message);
+    })
+    .processForm(data);
+}
+
+</script>
+
+
+</body>
+</html>
